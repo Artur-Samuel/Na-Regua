@@ -27,6 +27,8 @@ $result = $stmt->get_result();
 
 $servicos = [];
 while ($row = $result->fetch_assoc()) {
+    // A consulta só traz serviços ativos; o app usa este campo para exibir o selo "Inativo"
+    $row["ativo"] = true;
     $servicos[] = $row;
 }
 
